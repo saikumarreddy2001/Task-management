@@ -1,0 +1,75 @@
+
+    {%if session['role'] == 'Team Member' %}
+    <div class="col-12">
+    <div class="project-grid">
+        {% for task in tasks %}
+        <div class="project-card row">
+            <div class="card-body">
+                {% set project_managers=get_project_manager_name_by_project_manager_id(task['assigned_by_member_id']) %}
+
+                <h5 class="card-title  " style="text-align: center; font-size: 25px;" >{{task['task_title'] }}</h5>
+                <div class="col-6">
+                     <div class="row p-15" >
+                    <div class="card-section ">
+                        <strong>Assigned To:</strong>
+                           {{ get_user_details_by_id(task['assigned_to_member_id'])['name'] }}
+                    </div>
+
+                    <div class="card-section ml-21" >
+                        <strong>Assigned By:</strong>{{project_managers['first_name']}}
+                    </div>
+
+                    <div class="card-section ml-21">
+                        <strong>Assigned On:</strong> {{ task.assigned_date.strftime('%Y-%m-%d %H:%M') if task.assigned_date else 'Not Available' }}
+                    </div>
+                     </div>
+                          <p class="card-text ver " >{{ task['description'] }}</p>
+                    <div class="card-section">
+                        <strong>Expected Completion:</strong> {{ task.expected_completed_date }}
+                    </div>
+                    <div class="card-section">
+                        <strong>Status:</strong> {{ task['status'] }}
+                    </div>
+
+
+                </div>
+                  <div class="card-footer" style="width:20%">
+                            <a href="/sub_task?task_id={{task['_id']}}&assigned_by_member_id={{ task['assigned_by_member_id']}}&assigned_to_member_id={{ task['assigned_to_member_id'] }}" class="task-btn">SUB TASK</a>
+                  </div>
+
+
+
+
+
+            </div>
+            <div class="col-6" >
+                 <div class="row">
+                        <div class="col-2">hi</div>
+                        <div class="col-3">hi</div>
+
+                    </div>
+
+            </div>
+
+        </div>
+         {% if session['role'] == 'Team Member' %}
+        {% if task['status'] != 'Completed' %}
+            {% if task['status'] != 'To Do' %}
+                <a href="/to_do?task_id={{ task['_id'] }}" class="task-btn">TO DO</a>
+            {% endif %}
+
+            {% if task['status'] == 'To Do' %}
+                <a href="/complete?task_id={{ task['_id'] }}" class="task-btn complete-btn">Complete</a>
+            {% endif %}
+        {% endif %}
+
+    {% endif %}
+
+    {% endfor %}
+
+
+    </div>
+
+</div>
+
+    {% endif %}

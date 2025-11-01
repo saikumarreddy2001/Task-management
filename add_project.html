@@ -1,0 +1,28 @@
+{% include 'links.html'%}
+{% include 'phome.html' %}
+          
+<div class="row-1"></div>
+    <div class="col-4"></div>
+    <div class="col-4 card p-20 ml-420">
+            <form method="POST" action="/add_project_action" enctype="multipart/form-data">
+                <label for="project_title" class="form-label-1">Project Title</label>
+                <input type="text" class="form-control" id="project_title" name="project_title" required>
+
+                <label for="description" class="form-label-1">Description</label>
+                <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+
+                <label for="picture" class="form-label-1">Project Picture</label>
+                <input type="file" class="form-control" id="picture" name="picture" accept="image/*">
+
+                <button type="submit" class="btn-primary mt-10">Create Project</button>
+            </form>
+    </div>
+    <div class="col-4"></div>
+        
+</div>
+
+
+
+
+
+

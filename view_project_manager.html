@@ -1,0 +1,51 @@
+{% include 'ahead.html'%}
+{% include 'links.html'%}
+
+  <table border="1" class="table">
+    <thead>
+      <tr>
+        <th>Project Manager Id</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Email</th>
+        <th>phone</th>
+        <th>Address</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for project_manager in project_managers%}
+      <tr>
+        <td>{{project_manager['_id']}}</td>
+        <td>{{project_manager['first_name']}}</td>
+        <td>{{project_manager['last_name']}}</td>
+        <td>{{project_manager['email']}}</td>
+        <td>{{project_manager['phone']}}</td>
+        <td>{{project_manager['address']}}</td>
+        <td>
+          {% if project_manager['status'] == 'unauthorised' %}
+             <span class="badge badge-danger">Unauthorised</span>
+          {% else %}
+              <span class="badge badge-success">Authorised</span>
+          {% endif %}
+
+          </td>
+          <td>
+            {% if project_manager['status'] == 'unauthorised' %}
+              <a href="authorise_project_manager?project_manager_id={{ project_manager['_id'] }}" class="btn btn-primary btn-action">Authorize</a>
+            {% else %}
+              <a href="unauthorise_project_manager?project_manager_id={{ project_manager['_id'] }}" class="btn btn-danger btn-action">UnAuthorize</a>
+            {% endif %}
+
+        </td>
+        
+      </tr>
+
+
+      {% endfor%}
+    </tbody>
+
+  </table>
+
+

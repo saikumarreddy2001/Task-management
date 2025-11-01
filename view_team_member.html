@@ -1,0 +1,49 @@
+{% include 'ahead.html'%}
+{% include 'links.html'%}
+<div class="bg">
+  <table border="1" class="table bg">
+    <thead>
+      <tr>
+        <th>Team Member Id</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Email</th>
+        <th>phone</th>
+        <th>Address</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for team_member in team_members%}
+      <tr>
+        <td>{{team_member['_id']}}</td>
+        <td>{{team_member['first_name']}}</td>
+        <td>{{team_member['last_name']}}</td>
+        <td>{{team_member['email']}}</td>
+        <td>{{team_member['phone']}}</td>
+        <td>{{team_member['address']}}</td>
+        <td>
+          {% if team_member['status'] == 'authorized' %}
+              <span class="badge badge-success">Authorized</span>
+          {% else %}
+               <span class="badge badge-danger">Unauthorized</span>
+          {% endif %}
+
+          </td>
+          <td>
+            {% if team_member['status'] == 'unauthorized' %}
+              <a href="authorize_team_member?team_member_id={{ team_member['_id'] }}" class="btn btn-primary btn-action">Authorize</a>
+            {% else %}
+              <a href="unauthorize_team_member?team_member_id={{ team_member['_id'] }}" class="btn btn-danger btn-action">UnAuthorize</a>
+            {% endif %}
+
+        </td>
+      </tr>
+
+
+      {% endfor%}
+    </tbody>
+
+  </table>
+</div>

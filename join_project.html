@@ -1,0 +1,36 @@
+{% include 'links.html'%}
+{% include 'thome.html' %}
+
+            <div class="row">
+                 {% for project in projects %}
+                {% set is_joined = get_is_grow_joined(project['_id']) %}
+
+                <div class="col-4">
+            <div class="card p-10 mt-20 ml-20">
+                <div class="card-body">
+                    <h5 class="card-title">{{ project['project_title'] }}</h5>
+                    <p class="card-text">{{ project['description'] }}</p>
+                    <div class="card-section">
+                        <strong>Created:</strong>
+                          {{ project['created_date_time'] }}
+                    </div>
+                            {% if is_joined == 1 %}
+                            <a href="/drop?project_id={{ project['_id'] }}" class="task-btn mt-20">Drop</a>
+                            {% else %}
+                            <a href="/join?project_id={{ project['_id'] }}" class="task-btn mt-20">JOIN</a>
+                            {% endif %}
+
+
+
+                </div>
+
+
+            </div>
+                    </div>
+            {% endfor %}
+
+            </div>
+
+
+
+

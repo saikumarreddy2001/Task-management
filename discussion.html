@@ -1,0 +1,101 @@
+
+{% include 'links.html'%}
+{% include 'phome.html' %}
+
+ <div class="col-12">
+    <div class="row project-grid">
+        {% for task in tasks %}
+        <div class="row project-card p-20">
+
+            <div class="col-6">
+                <div class="card-body p-20">
+                    <h5 class="card-title text-center" style="font-size: 25px;">{{ task['task_title'] }}</h5>
+                    <div class="card-section">
+                        <strong>Assigned To:</strong>
+                        {{ get_user_details_by_id(task['assigned_to_member_id'])['name'] }}
+                    </div>
+                    <div class="card-section">
+                        <strong>Assigned By:</strong>
+                        {{ get_project_manager_name_by_project_manager_id(task['assigned_by_member_id'])['first_name'] }}
+                    </div>
+                    <div class="card-section">
+                        <strong>Assigned On:</strong>
+                        {{ task.assigned_date.strftime('%Y-%m-%d %H:%M') if task.assigned_date else 'Not Available' }}
+                    </div>
+
+                    <div class="card-section">
+                        <strong>Expected Completion:</strong> {{ task.expected_completed_date }}
+                    </div>
+                    <div class="card-section">
+                        <strong>Status:</strong> {{ task['status'] }}
+                    </div>
+                  <p class="card-text">{{ task['description'] }}</p>
+                    <div class="card-footer mt-2">
+                        <a href="/sub_task?task_id={{task['_id']}}&assigned_by_member_id={{ task['assigned_by_member_id']}}&assigned_to_member_id={{ task['assigned_to_member_id'] }}" class="task-btn" style="width:25%">SUB TASK</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6">
+                <div class="card p-10">
+                    <form  action="add_comment_action" method="post">
+                        <input type="hidden" name="task_id" value="{{task['_id']}}">
+                <div class="row info-container p-20">
+                    <div class="col-4 p-10">
+                        <div class="form-group">
+                            <label for="bug_comment" class="form-label-1">BUG COMMENT</label>
+                            <input type="text" class="form-control" id="bug_comment" name="bug_comment"  >
+                        </div>
+                    </div>
+                    <div class="col-3 ml-10 p-10" style="">
+                        <div class="form-group">
+                            <label for="discussion" class="form-label-1">DISCUSSION</label>
+                            <textarea class="form-control" id="discussion" name="discussion"   ></textarea>
+                        </div>
+                    </div>
+                    <div class="col-4 ml-10 p-10">
+                        <div class="form-group mt-20">
+                            <input type="submit" class="task-btn btn-primary" style="width:50%" value="Add Comment">
+                        </div>
+                    </div>
+                </div>
+                    </form>
+            <div class="" style="text-align:center">Discussions</div>
+
+                  <div class="row ver-1">
+                    {% for task_discussion in task.task_discussions %}
+                  <div class="col-6">
+                     <div class="card-section ml-21" >
+                       <div class="" style="font-size:12px">Comment : </div>
+                        <strong style="font-size:15px">{{ task_discussion['bug_comment'] }}</strong>
+                    </div>
+                  </div>
+                    <div class="col-6">
+                     <div class="card-section ml-21" >
+                       <div class="" style="font-size:12px">Message By: </div>
+                        <strong>{{ task_discussion['message_by_name'] }}</strong>
+                    </div>
+                      </div>
+                    <div class="col-6">
+                      <div class="card-section ml-21" >
+                         <div class="" style="font-size:12px">Date</div>
+                        <strong>{{ task_discussion['date'] }}</strong>
+                    </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="card-section ml-21" >
+                        <div class="" style="font-size:12px">Discussion : </div>
+                        <strong> {{ task_discussion['discussion'] }}</strong>
+                    </div>
+                    </div>
+                    {% endfor %}
+                     </div>
+                  <hr>
+            </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+

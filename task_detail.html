@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Details</title>
+</head>
+<body>
+    <h1>{{ task.task_title }}</h1>
+    <p><strong>Description:</strong> {{ task.description }}</p>
+    <p><strong>Status:</strong> {{ task.status }}</p>
+    <p><strong>Expected Completion:</strong> {{ task.expected_completed_date }}</p>
+    <p><strong>Assigned To:</strong>
+        {% if assigned_to %}
+            {{ assigned_to.first_name }} {{ assigned_to.last_name }}
+        {% else %}
+            Member not found
+        {% endif %}
+    </p>
+    <p><strong>Assigned By:</strong> {{ task.assigned_by_role }}</p>
+    <p><strong>Assigned On:</strong> {{ task.assigned_date.strftime('%Y-%m-%d %H:%M') if task.assigned_date else 'Not Available' }}</p>
+    <a href="/task">Back to Task List</a>
+</body>
+</html>

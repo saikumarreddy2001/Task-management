@@ -1,0 +1,43 @@
+{% include 'links.html'%}
+
+<div class="bg min-h-screen">
+   
+    <nav class="nav-1 nav-links">
+      <a href="/admin_home" class="nav-link">Home</a>
+      <a href="/view_project_manager" class="nav-link">Project Managers</a>
+      <a href="/view_team_members" class="nav-link">Team Members</a>
+      <a href="/projects" class="nav-links a">PROJECTS</a>
+      <a href="/logout" class="nav-link text-danger">Log out</a>
+    </nav>
+  
+ 
+    <div class="text-center mt-30">
+      <h1 class="title">Admin Dashboard</h1>
+    </div>
+  
+
+    <div class="row p-20 mt-10">
+      <div class="col-4">
+        <div class="card text-center p-20">
+          <h2 class="h5 text-blue">Project Managers</h2>
+          <p class="font-25 text-we">{{project_manager_count}}</p>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="card text-center p-20">
+          <h2 class="h5 text-blue">Team Members</h2>
+          <p class="font-25 text-we">{{team_member_count}}</p>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="card text-center p-20">
+          <h2 class="h5 text-blue">Tasks</h2>
+          <p class="font-25 text-we">{{tasks_count}}</p>
+        </div>
+      </div>
+    </div>
+  
+   
+    
+  </div>
+  
